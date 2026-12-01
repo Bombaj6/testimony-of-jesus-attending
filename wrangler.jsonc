@@ -1,11 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "testimony-of-jesus-attending",
+  "main": "worker.js",
   "compatibility_date": "2026-11-29",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "STATS_KV",
+      "id": "8cd09f08f765455c9b67982f54c29839"
+    }
+  ]
 }

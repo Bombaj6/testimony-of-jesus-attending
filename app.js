@@ -33,6 +33,21 @@
   const shareBtn = document.getElementById("share-btn");
   const statusLive = document.getElementById("status-live");
   const calendarDialog = document.getElementById("calendar-dialog");
+  const googleCalLink = document.getElementById("google-cal-link");
+  const appleCalLink = document.getElementById("apple-cal-link");
+
+  function trackEvent(eventName) {
+    try {
+      fetch("/api/track", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ event: eventName }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch {
+      // Ignore tracking errors when running offline or on static local server
+    }
+  }
 
   const logoImg = new Image();
   let logoReady = false;
@@ -147,7 +162,7 @@
     ctx.fillRect(0, 0, w, h);
 
     ctx.fillStyle = textColor;
-    ctx.font = "900 46px Montserrat, sans-serif";
+    ctx.font = "900 44px 'Open Sauce One', sans-serif";
     ctx.textBaseline = "middle";
     ctx.textAlign = "center";
     ctx.fillText(text, w * 0.5, h * 0.52);
@@ -157,7 +172,7 @@
   function drawChurchHeader() {
     const title = "MASTERPIECE IN CHRIST CHURCH";
     ctx.save();
-    ctx.font = "500 28px Jost, Montserrat, sans-serif";
+    ctx.font = "500 25px 'Open Sauce One', sans-serif";
     const textWidth = ctx.measureText(title).width;
     const logoRadius = 31;
     const gap = 16;
@@ -189,7 +204,7 @@
 
     // Church name
     ctx.fillStyle = "#ffffff";
-    ctx.font = "500 28px Jost, Montserrat, sans-serif";
+    ctx.font = "500 25px 'Open Sauce One', sans-serif";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText(title, startX + logoRadius * 2 + gap, centerY + 1);
@@ -316,13 +331,13 @@
 
       // Prompt text
       ctx.fillStyle = "#fce28b";
-      ctx.font = "800 26px Montserrat, sans-serif";
+      ctx.font = "800 25px 'Open Sauce One', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("TAP TO ADD YOUR PHOTO", x + w / 2, y + h / 2 + 145);
 
       ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
-      ctx.font = "500 18px Montserrat, sans-serif";
+      ctx.font = "500 18px 'Open Sauce One', sans-serif";
       ctx.fillText("or drag and drop image here", x + w / 2, y + h / 2 + 182);
     }
 
@@ -339,11 +354,11 @@
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
 
-    ctx.font = "800 42px Montserrat, sans-serif";
+    ctx.font = "800 40px 'Open Sauce One', sans-serif";
     ctx.fillText("I WILL BE", 540, 926);
 
-    ctx.font = "400 116px Anton, sans-serif";
-    ctx.fillText("ATTENDING", 540, 1036);
+    ctx.font = "900 94px 'Open Sauce One', sans-serif";
+    ctx.fillText("ATTENDING", 540, 1028);
     ctx.restore();
   }
 
@@ -382,14 +397,14 @@
     ctx.fill();
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "800 22px Montserrat, sans-serif";
+    ctx.font = "800 21px 'Open Sauce One', sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText("5PM WAT", badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
 
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
-    ctx.font = "400 35px 'Archivo Black', Montserrat, sans-serif";
+    ctx.font = "900 35px 'Open Sauce One', sans-serif";
     ctx.fillText("FRI 11TH", badgeX, 1226);
     ctx.fillText("DEC. '26", badgeX, 1266);
 
@@ -415,7 +430,7 @@
     ctx.font = "400 50px Anton, sans-serif";
     ctx.fillText("THE JESUS PLACE", 568, 1192);
 
-    ctx.font = "700 20px Montserrat, sans-serif";
+    ctx.font = "700 19px 'Open Sauce One', sans-serif";
     ctx.fillText("BEHIND TOTAL FILLING STATION,", 524, 1226);
     ctx.fillText("TANKE OKE-ODO, ILORIN.", 524, 1254);
 
@@ -602,12 +617,21 @@
     link.download = "testimony-of-jesus-attending.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
+    trackEvent("download");
     announce("Flyer downloaded as PNG.");
 
     if (calendarDialog && typeof calendarDialog.showModal === "function") {
       calendarDialog.showModal();
     }
   });
+
+  if (googleCalLink) {
+    googleCalLink.addEventListener("click", () => trackEvent("calendar_google"));
+  }
+
+  if (appleCalLink) {
+    appleCalLink.addEventListener("click", () => trackEvent("calendar_apple"));
+  }
 
   // Web Share API
   shareBtn.addEventListener("click", async () => {
