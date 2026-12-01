@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimony of Jesus — I Will Be Attending Flyer</title>
+  <meta name="description" content="Create your personalized Testimony of Jesus 'I Will Be Attending' flyer for Masterpiece in Christ Church.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Jost:wght@500;600&family=Montserrat:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="assets/micc-logo.png" alt="" class="brand-logo" width="44" height="44">
+      <div class="header-text">
+        <h1>Testimony of Jesus — Attending Flyer</h1>
+        <p class="subtitle">Masterpiece in Christ Church · Fri 11th Dec. '26 · 5PM WAT</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+    <section class="preview-stage" aria-label="Flyer preview">
+      <div class="canvas-frame" id="drop-zone">
+        <canvas
+          id="flyer-canvas"
+          width="1080"
+          height="1350"
+          aria-label="Live preview of your Testimony of Jesus attending flyer"
+        ></canvas>
+        <div class="drag-hint" id="drag-hint" hidden>
+          Drag photo to reposition · Scroll to zoom
+        </div>
+      </div>
+    </section>
+
+    <aside class="controls-panel" aria-label="Flyer customization controls">
+      <div class="panel-card">
+        <h2>1. Add Your Photo</h2>
+        <p class="helper-text">
+          Upload a clear portrait or half-body photo. Everything stays on your device—nothing is uploaded to a server.
+        </p>
+
+        <input
+          type="file"
+          id="photo-input"
+          accept="image/*"
+          class="visually-hidden"
+        >
+
+        <div class="upload-actions">
+          <button type="button" id="upload-btn" class="btn btn-primary">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span id="upload-btn-label">Choose Photo</span>
+          </button>
+
+          <button type="button" id="clear-btn" class="btn btn-ghost" hidden>
+            Remove
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card" id="adjust-card">
+        <h2>2. Adjust Framing</h2>
+        <p class="helper-text">
+          Drag directly on your photo in the preview, or use the controls below.
+        </p>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="zoom-slider">Zoom</label>
+            <output id="zoom-output" for="zoom-slider">100%</output>
+          </div>
+          <input
+            type="range"
+            id="zoom-slider"
+            min="1"
+            max="3"
+            step="0.01"
+            value="1"
+            disabled
+          >
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="rotate-slider">Rotate</label>
+            <output id="rotate-output" for="rotate-slider">0°</output>
+          </div>
+          <input
+            type="range"
+            id="rotate-slider"
+            min="-30"
+            max="30"
+            step="1"
+            value="0"
+            disabled
+          >
+        </div>
+
+        <div class="control-group">
+          <div class="control-label-row">
+            <label for="brightness-slider">Brightness</label>
+            <output id="brightness-output" for="brightness-slider">100%</output>
+          </div>
+          <input
+            type="range"
+            id="brightness-slider"
+            min="75"
+            max="130"
+            step="1"
+            value="100"
+            disabled
+          >
+        </div>
+
+        <button type="button" id="reset-btn" class="btn btn-secondary btn-sm" disabled>
+          Reset Framing
+        </button>
+      </div>
+
+      <div class="panel-card">
+        <h2>3. Save &amp; Share</h2>
+        <p class="helper-text">
+          Downloads a crisp 1080 × 1350 px image ready for WhatsApp, Instagram, and Facebook.
+        </p>
+
+        <div class="export-actions">
+          <button type="button" id="download-btn" class="btn btn-accent">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download Flyer (PNG)
+          </button>
+
+          <button type="button" id="share-btn" class="btn btn-secondary" hidden>
+            Share Flyer
+          </button>
+        </div>
+      </div>
+
+      <p id="status-live" class="status-live" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Masterpiece in Christ Church · The Jesus Place, Tanke Oke-Odo, Ilorin</p>
+  </footer>
+
+  <dialog id="calendar-dialog" class="calendar-dialog" closedby="any" aria-labelledby="calendar-dialog-title">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-header">
+        <div class="dialog-check" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <button type="submit" class="dialog-close" aria-label="Close calendar prompt">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <h2 id="calendar-dialog-title">Your flyer is downloaded!</h2>
+      <p class="dialog-body">
+        Save <strong>Testimony of Jesus</strong> to your calendar so you don't miss it:
+        <span class="dialog-meta">Fri, 11 Dec 2026 · 5:00 PM WAT · The Jesus Place, Ilorin</span>
+      </p>
+
+      <div class="dialog-actions">
+        <a
+          id="google-cal-link"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Testimony%20of%20Jesus%20%E2%80%94%20Masterpiece%20in%20Christ%20Church&dates=20261211T160000Z/20261211T200000Z&details=I%20will%20be%20attending%20Testimony%20of%20Jesus%20at%20Masterpiece%20in%20Christ%20Church%20(5:00%20PM%20WAT).&location=The%20Jesus%20Place%2C%20Behind%20Total%20Filling%20Station%2C%20Tanke%20Oke-Odo%2C%20Ilorin"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+        >
+          Add to Google Calendar
+        </a>
+        <a
+          id="apple-cal-link"
+          href="assets/testimony-of-jesus.ics"
+          class="btn btn-secondary"
+        >
+          Add to Apple Calendar
+        </a>
+      </div>
+
+      <button type="submit" class="dialog-skip">Maybe later</button>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

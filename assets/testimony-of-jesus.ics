@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Masterpiece in Christ Church//Testimony of Jesus//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:toj-2026-12-11@masterpieceinchristchurch
+DTSTAMP:20261201T120000Z
+DTSTART:20261211T160000Z
+DTEND:20261211T200000Z
+SUMMARY:Testimony of Jesus — Masterpiece in Christ Church
+DESCRIPTION:I will be attending Testimony of Jesus at Masterpiece in Christ Church (5:00 PM WAT).
+LOCATION:The Jesus Place, Behind Total Filling Station, Tanke Oke-Odo, Ilorin
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

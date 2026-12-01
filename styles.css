@@ -1,0 +1,420 @@
+:root {
+  --bg-deep: #070d24;
+  --bg-surface: #0e183a;
+  --bg-card: #13204d;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --text-primary: #f7f8fc;
+  --text-muted: #b6c2e2;
+  --gold-400: #f4c542;
+  --gold-500: #e5a932;
+  --accent-blue: #2f6bff;
+  --accent-blue-hover: #477eff;
+  --focus-ring: #ffd166;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(217, 77, 26, 0.22), transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(47, 107, 255, 0.24), transparent 45%),
+    var(--bg-deep);
+  line-height: 1.5;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:where(button, input, a):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Header */
+.site-header {
+  border-block-end: 1px solid var(--border-subtle);
+  background: rgba(7, 13, 36, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  max-inline-size: 1180px;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-logo {
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.header-text h1 {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Main Studio Layout */
+.studio-layout {
+  max-inline-size: 1180px;
+  inline-size: 100%;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .studio-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 410px);
+    gap: 2rem;
+    padding-block: 2rem 3rem;
+  }
+}
+
+/* Preview Stage */
+.preview-stage {
+  display: grid;
+  place-items: center;
+}
+
+.canvas-frame {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 560px;
+  border-radius: var(--radius-lg);
+  padding: 0.65rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.canvas-frame.is-dragover {
+  border-color: var(--gold-400);
+  background: rgba(244, 197, 66, 0.12);
+}
+
+#flyer-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+#flyer-canvas.has-photo {
+  cursor: grab;
+  touch-action: none;
+}
+
+#flyer-canvas.has-photo:active {
+  cursor: grabbing;
+}
+
+.drag-hint {
+  margin-block-start: 0.55rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* Controls Panel */
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+
+.panel-card h2 {
+  margin: 0 0 0.35rem;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.helper-text {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.upload-actions,
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-block-size: 46px;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  flex: 1 1 auto;
+  background: var(--accent-blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-blue-hover);
+}
+
+.btn-accent {
+  flex: 1 1 auto;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+  color: #0b1332;
+}
+
+.btn-accent:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-sm {
+  min-block-size: 38px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+/* Sliders */
+.control-group {
+  margin-block-end: 0.95rem;
+}
+
+.control-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block-end: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.control-label-row output {
+  color: var(--gold-400);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  inline-size: 100%;
+  accent-color: var(--gold-400);
+  cursor: pointer;
+}
+
+input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.status-live {
+  min-block-size: 1.4em;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--gold-400);
+}
+
+/* Footer */
+.site-footer {
+  border-block-start: 1px solid var(--border-subtle);
+  padding: 1rem 1.25rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* Calendar Modal */
+.calendar-dialog {
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  inline-size: min(92vw, 430px);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+}
+
+.calendar-dialog::backdrop {
+  background: rgba(4, 8, 24, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.dialog-card {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog-check {
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(244, 197, 66, 0.16);
+  color: var(--gold-400);
+}
+
+.dialog-close {
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dialog-card h2 {
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.dialog-body {
+  margin: 0;
+  font-size: 0.925rem;
+  color: var(--text-muted);
+}
+
+.dialog-meta {
+  display: block;
+  margin-block-start: 0.4rem;
+  font-weight: 600;
+  color: var(--gold-400);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-block-start: 0.35rem;
+}
+
+.dialog-actions a.btn {
+  text-decoration: none;
+}
+
+.dialog-skip {
+  align-self: center;
+  margin-block-start: 0.15rem;
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.dialog-skip:hover {
+  color: #ffffff;
+}
