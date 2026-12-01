@@ -2,7 +2,7 @@
   const CANVAS_W = 1080;
   const CANVAS_H = 1350;
 
-  // Photo frame bounds inside the front cream card
+  // Photo frame bounds inside the blank template (1080x1350)
   const PHOTO_FRAME = {
     x: 310,
     y: 312,
@@ -49,13 +49,13 @@
     }
   }
 
-  const logoImg = new Image();
-  let logoReady = false;
-  logoImg.onload = () => {
-    logoReady = true;
+  const templateImg = new Image();
+  let templateReady = false;
+  templateImg.onload = () => {
+    templateReady = true;
     render();
   };
-  logoImg.src = "assets/micc-logo.png";
+  templateImg.src = "assets/flyer-template.jpg";
 
   const titleImg = new Image();
   let titleReady = false;
@@ -93,188 +93,13 @@
     c.closePath();
   }
 
-  function drawBackground() {
-    // Base deep royal blue gradient
-    const bgGrad = ctx.createLinearGradient(0, 0, CANVAS_W, CANVAS_H);
-    bgGrad.addColorStop(0, "#09143d");
-    bgGrad.addColorStop(0.5, "#0d1f5e");
-    bgGrad.addColorStop(1, "#071033");
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-
-    // Subtle radial light from top-center
-    const topLight = ctx.createRadialGradient(540, 120, 20, 540, 240, 620);
-    topLight.addColorStop(0, "rgba(70, 120, 255, 0.28)");
-    topLight.addColorStop(1, "rgba(10, 20, 60, 0)");
-    ctx.fillStyle = topLight;
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-
-    // Warm orange/crimson glow on top-right
-    const trGlow = ctx.createRadialGradient(960, 180, 10, 920, 220, 440);
-    trGlow.addColorStop(0, "rgba(222, 82, 26, 0.48)");
-    trGlow.addColorStop(1, "rgba(222, 82, 26, 0)");
-    ctx.fillStyle = trGlow;
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-
-    // Warm orange glow on bottom-right
-    const brGlow = ctx.createRadialGradient(980, 1240, 20, 940, 1220, 460);
-    brGlow.addColorStop(0, "rgba(218, 78, 24, 0.45)");
-    brGlow.addColorStop(1, "rgba(218, 78, 24, 0)");
-    ctx.fillStyle = brGlow;
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-
-    // Royal blue glow on bottom-left
-    const blGlow = ctx.createRadialGradient(120, 1240, 20, 160, 1200, 460);
-    blGlow.addColorStop(0, "rgba(38, 96, 235, 0.42)");
-    blGlow.addColorStop(1, "rgba(38, 96, 235, 0)");
-    ctx.fillStyle = blGlow;
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-
-    // Subtle sunburst rays from top-center
-    ctx.save();
-    ctx.translate(540, 110);
-    for (let i = 0; i < 18; i++) {
-      const angle = (i * Math.PI) / 18;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.arc(0, 0, 1400, angle, angle + 0.065);
-      ctx.closePath();
-      ctx.fillStyle = "rgba(255, 255, 255, 0.022)";
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // Diagonal background ribbons
-    drawRibbon(-90, 395, 560, 74, 0.14, "rgba(34, 82, 198, 0.46)", "TES", "rgba(255,255,255,0.13)");
-    drawRibbon(-90, 515, 560, 74, 0.14, "rgba(34, 82, 198, 0.42)", "TEST", "rgba(255,255,255,0.13)");
-    drawRibbon(-110, 995, 520, 68, 0.03, "rgba(34, 82, 198, 0.36)", "TES", "rgba(255,255,255,0.10)");
-
-    drawRibbon(640, 290, 540, 64, 0.14, "rgba(229, 107, 48, 0.72)", "SUS", "rgba(255,255,255,0.18)");
-    drawRibbon(640, 775, 540, 64, 0.14, "rgba(229, 107, 48, 0.72)", "SUS", "rgba(255,255,255,0.18)");
-    drawRibbon(640, 880, 540, 64, 0.14, "rgba(229, 107, 48, 0.68)", "ESUS", "rgba(255,255,255,0.16)");
-  }
-
-  function drawRibbon(x, y, w, h, angleRad, bgColor, text, textColor) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angleRad);
-    ctx.fillStyle = bgColor;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.fillStyle = textColor;
-    ctx.font = "900 44px 'Open Sauce One', sans-serif";
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "center";
-    ctx.fillText(text, w * 0.5, h * 0.52);
-    ctx.restore();
-  }
-
-  function drawChurchHeader() {
-    const title = "MASTERPIECE IN CHRIST CHURCH";
-    ctx.save();
-    ctx.font = "500 25px 'Open Sauce One', sans-serif";
-    const textWidth = ctx.measureText(title).width;
-    const logoRadius = 31;
-    const gap = 16;
-    const totalWidth = logoRadius * 2 + gap + textWidth;
-    const startX = (CANVAS_W - totalWidth) / 2;
-    const centerY = 86;
-
-    // Original church circular emblem
-    const logoX = startX + logoRadius;
-    if (logoReady) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(logoX, centerY, logoRadius, 0, Math.PI * 2);
-      ctx.clip();
-      ctx.drawImage(
-        logoImg,
-        logoX - logoRadius,
-        centerY - logoRadius,
-        logoRadius * 2,
-        logoRadius * 2
-      );
-      ctx.restore();
+  function drawTemplate() {
+    if (templateReady) {
+      ctx.drawImage(templateImg, 0, 0, CANVAS_W, CANVAS_H);
     } else {
-      ctx.beginPath();
-      ctx.arc(logoX, centerY, logoRadius, 0, Math.PI * 2);
-      ctx.fillStyle = "#3b1063";
-      ctx.fill();
+      ctx.fillStyle = "#09143d";
+      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     }
-
-    // Church name
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "500 25px 'Open Sauce One', sans-serif";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText(title, startX + logoRadius * 2 + gap, centerY + 1);
-    ctx.restore();
-  }
-
-  function drawCardStack() {
-    const card = { x: 216, y: 266, w: 648, h: 824, r: 42 };
-    const cx = card.x + card.w / 2;
-    const cy = card.y + card.h / 2;
-
-    // Back-left tilted card
-    ctx.save();
-    ctx.translate(cx - 10, cy + 8);
-    ctx.rotate((-4.5 * Math.PI) / 180);
-    ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 12;
-    ctx.fillStyle = "#e6ddd1";
-    roundRectPath(ctx, -card.w / 2, -card.h / 2, card.w, card.h, card.r);
-    ctx.fill();
-    ctx.restore();
-
-    // Back-right tilted card
-    ctx.save();
-    ctx.translate(cx + 10, cy + 4);
-    ctx.rotate((4.2 * Math.PI) / 180);
-    ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 12;
-    ctx.fillStyle = "#efe7db";
-    roundRectPath(ctx, -card.w / 2, -card.h / 2, card.w, card.h, card.r);
-    ctx.fill();
-    ctx.restore();
-
-    // Front upright cream card
-    ctx.save();
-    ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-    ctx.shadowBlur = 34;
-    ctx.shadowOffsetY = 16;
-    ctx.fillStyle = "#f7f0e6";
-    roundRectPath(ctx, card.x, card.y, card.w, card.h, card.r);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawCross(x, y, scale = 1) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scale, scale);
-    ctx.fillStyle = "#132356";
-
-    // Vertical beam (tapered subtly)
-    ctx.beginPath();
-    ctx.moveTo(-2.5, -24);
-    ctx.lineTo(2.5, -24);
-    ctx.lineTo(3.5, 28);
-    ctx.lineTo(-3.5, 28);
-    ctx.closePath();
-    ctx.fill();
-
-    // Horizontal beam
-    ctx.beginPath();
-    ctx.moveTo(-14, -10);
-    ctx.lineTo(14, -10);
-    ctx.lineTo(13, -4);
-    ctx.lineTo(-13, -4);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
   }
 
   function drawPhotoFrame() {
@@ -285,7 +110,6 @@
     ctx.clip();
 
     if (state.image) {
-      // Dark backdrop behind photo in case user zooms/rotates near edges
       ctx.fillStyle = "#131c3d";
       ctx.fillRect(x, y, w, h);
 
@@ -305,22 +129,19 @@
       );
       ctx.restore();
     } else {
-      // Clean placeholder inviting the user to add their photo
       const phGrad = ctx.createLinearGradient(x, y, x, y + h);
       phGrad.addColorStop(0, "#1c2b63");
       phGrad.addColorStop(1, "#10193d");
       ctx.fillStyle = phGrad;
       ctx.fillRect(x, y, w, h);
 
-      // Subtle dashed inner border
-      ctx.strokeStyle = "rgba(244, 197, 66, 0.45)";
+      ctx.strokeStyle = "rgba(244, 197, 66, 0.55)";
       ctx.lineWidth = 3;
       ctx.setLineDash([12, 10]);
       roundRectPath(ctx, x + 20, y + 20, w - 40, h - 40, 16);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Person silhouette icon
       ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
       ctx.beginPath();
       ctx.arc(x + w / 2, y + h / 2 - 54, 48, 0, Math.PI * 2);
@@ -329,123 +150,33 @@
       ctx.arc(x + w / 2, y + h / 2 + 86, 86, Math.PI, 0, false);
       ctx.fill();
 
-      // Prompt text
       ctx.fillStyle = "#fce28b";
       ctx.font = "800 25px 'Open Sauce One', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("TAP TO ADD YOUR PHOTO", x + w / 2, y + h / 2 + 145);
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
       ctx.font = "500 18px 'Open Sauce One', sans-serif";
       ctx.fillText("or drag and drop image here", x + w / 2, y + h / 2 + 182);
     }
-
-    ctx.restore();
-
-    // Decorative navy crosses on cream card margins
-    drawCross(817, 360, 1.05);
-    drawCross(263, 825, 1.05);
-  }
-
-  function drawCardCaption() {
-    ctx.save();
-    ctx.fillStyle = "#132356";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "alphabetic";
-
-    ctx.font = "800 40px 'Open Sauce One', sans-serif";
-    ctx.fillText("I WILL BE", 540, 926);
-
-    ctx.font = "900 94px 'Open Sauce One', sans-serif";
-    ctx.fillText("ATTENDING", 540, 1028);
-    ctx.restore();
-  }
-
-  function drawEventTitle() {
-    ctx.save();
-    ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
-    ctx.shadowBlur = 18;
-    ctx.shadowOffsetX = 4;
-    ctx.shadowOffsetY = 7;
-
-    if (titleReady) {
-      ctx.drawImage(titleImg, 28, 50, 490, 490);
-    } else {
-      ctx.textAlign = "left";
-      ctx.textBaseline = "alphabetic";
-      ctx.fillStyle = "#f4c542";
-      ctx.font = "400 54px Anton, sans-serif";
-      ctx.fillText("TESTIMONY OF", 128, 252);
-      ctx.font = "400 144px Anton, sans-serif";
-      ctx.fillText("JESUS", 126, 384);
-    }
-    ctx.restore();
-  }
-
-  function drawFooter() {
-    ctx.save();
-
-    // Left: 5PM WAT badge + date
-    const badgeX = 216;
-    const badgeY = 1152;
-    const badgeW = 192;
-    const badgeH = 34;
-
-    ctx.fillStyle = "#d92323";
-    roundRectPath(ctx, badgeX, badgeY, badgeW, badgeH, 6);
-    ctx.fill();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "800 21px 'Open Sauce One', sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("5PM WAT", badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
-
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
-    ctx.font = "900 35px 'Open Sauce One', sans-serif";
-    ctx.fillText("FRI 11TH", badgeX, 1226);
-    ctx.fillText("DEC. '26", badgeX, 1266);
-
-    // Right: Red map pin + venue
-    const pinX = 542;
-    const pinY = 1170;
-    ctx.save();
-    ctx.fillStyle = "#d92323";
-    ctx.beginPath();
-    ctx.arc(pinX, pinY - 6, 15, Math.PI, 0, false);
-    ctx.bezierCurveTo(pinX + 15, pinY + 6, pinX, pinY + 20, pinX, pinY + 24);
-    ctx.bezierCurveTo(pinX, pinY + 20, pinX - 15, pinY + 6, pinX - 15, pinY - 6);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = "#08123a";
-    ctx.beginPath();
-    ctx.arc(pinX, pinY - 6, 5.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "400 50px Anton, sans-serif";
-    ctx.fillText("THE JESUS PLACE", 568, 1192);
-
-    ctx.font = "700 19px 'Open Sauce One', sans-serif";
-    ctx.fillText("BEHIND TOTAL FILLING STATION,", 524, 1226);
-    ctx.fillText("TANKE OKE-ODO, ILORIN.", 524, 1254);
 
     ctx.restore();
   }
 
   function render() {
     ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-    drawBackground();
-    drawChurchHeader();
-    drawCardStack();
+    drawTemplate();
     drawPhotoFrame();
-    drawCardCaption();
-    drawEventTitle();
-    drawFooter();
+    if (titleReady) {
+      ctx.save();
+      ctx.shadowColor = "rgba(0, 0, 0, 0.55)";
+      ctx.shadowBlur = 16;
+      ctx.shadowOffsetX = 4;
+      ctx.shadowOffsetY = 6;
+      ctx.drawImage(titleImg, 209, 301, 609, 413, 132, 198, 283.5, 190);
+      ctx.restore();
+    }
   }
 
   function syncControlsState() {
