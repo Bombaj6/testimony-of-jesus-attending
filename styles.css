@@ -303,6 +303,31 @@ input[type="range"]:disabled {
   color: var(--gold-400);
 }
 
+.share-caption-box {
+  margin-block-start: 1rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background: rgba(7, 13, 36, 0.55);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.share-caption-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.share-caption-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
 /* Footer */
 .site-footer {
   border-block-start: 1px solid var(--border-subtle);

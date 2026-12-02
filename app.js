@@ -31,10 +31,14 @@
 
   const downloadBtn = document.getElementById("download-btn");
   const shareBtn = document.getElementById("share-btn");
+  const copyCaptionBtn = document.getElementById("copy-caption-btn");
   const statusLive = document.getElementById("status-live");
   const calendarDialog = document.getElementById("calendar-dialog");
   const googleCalLink = document.getElementById("google-cal-link");
   const appleCalLink = document.getElementById("apple-cal-link");
+
+  const SHARE_TEXT =
+    "I am attending Testimony Of Jesus, you can create your flyer also https://tinyurl.com/TOJ26";
 
   function trackEvent(eventName) {
     try {
@@ -364,18 +368,21 @@
     appleCalLink.addEventListener("click", () => trackEvent("calendar_apple"));
   }
 
-  // Web Share API
+  // Web Share API (sends both flyer PNG + caption text to WhatsApp/socials)
   shareBtn.addEventListener("click", async () => {
     try {
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) return;
       const file = new File([blob], "testimony-of-jesus-attending.png", { type: "image/png" });
       if (navigator.canShare({ files: [file] })) {
+        // Also copy caption as backup in case a target app ignores text when a file is attached
+        navigator.clipboard?.writeText(SHARE_TEXT).catch(() => {});
         await navigator.share({
           title: "Testimony of Jesus — I Will Be Attending",
-          text: "I will be attending Testimony of Jesus at Masterpiece in Christ Church!",
+          text: SHARE_TEXT,
           files: [file],
         });
+        trackEvent("share");
       }
     } catch (err) {
       if (err?.name !== "AbortError") {
@@ -383,6 +390,21 @@
       }
     }
   });
+
+  if (copyCaptionBtn) {
+    copyCaptionBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SHARE_TEXT);
+        copyCaptionBtn.textContent = "Copied!";
+        announce("Caption copied! Paste it with your flyer on WhatsApp or social media.");
+        setTimeout(() => {
+          copyCaptionBtn.textContent = "Copy Caption";
+        }, 2000);
+      } catch {
+        announce("Could not copy automatically. Please select and copy the caption text.");
+      }
+    });
+  }
 
   // Initial render after fonts load
   syncControlsState();

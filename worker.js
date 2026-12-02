@@ -1,4 +1,4 @@
-const ALLOWED_EVENTS = new Set(["download", "calendar_google", "calendar_apple"]);
+const ALLOWED_EVENTS = new Set(["download", "calendar_google", "calendar_apple", "share"]);
 
 export default {
   async fetch(request, env) {
@@ -24,8 +24,9 @@ export default {
     }
 
     if (url.pathname === "/api/stats" && request.method === "GET") {
-      const [downloads, googleCal, appleCal] = await Promise.all([
+      const [downloads, shares, googleCal, appleCal] = await Promise.all([
         env.STATS_KV.get("count:download"),
+        env.STATS_KV.get("count:share"),
         env.STATS_KV.get("count:calendar_google"),
         env.STATS_KV.get("count:calendar_apple"),
       ]);
@@ -33,6 +34,7 @@ export default {
       return Response.json(
         {
           downloads: Number(downloads || "0"),
+          shares: Number(shares || "0"),
           calendar_google: Number(googleCal || "0"),
           calendar_apple: Number(appleCal || "0"),
           total_calendar: Number(googleCal || "0") + Number(appleCal || "0"),
